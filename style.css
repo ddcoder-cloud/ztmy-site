@@ -1,0 +1,126 @@
+/* ===== Нийтлэг ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Noto Sans", "Noto Serif JP", sans-serif;
+  background: #0b0b14;
+  color: #e8e6f0;
+  line-height: 1.7;
+}
+
+a { color: inherit; }
+
+/* ===== Толгой хэсэг ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 2rem;
+  background: rgba(11, 11, 20, 0.85);
+  backdrop-filter: blur(6px);
+}
+.logo { font-weight: 700; letter-spacing: 0.3em; text-decoration: none; }
+.site-header ul { display: flex; gap: 1.5rem; list-style: none; }
+.site-header nav a { text-decoration: none; font-size: 0.9rem; opacity: 0.8; }
+.site-header nav a:hover { opacity: 1; text-decoration: underline; }
+
+/* ===== Хэн бэ? ===== */
+.about {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+.about h1 { font-family: "Noto Serif JP", serif; font-size: 2.4rem; }
+.about h2 { margin: 2.5rem 0 1rem; font-size: 1.3rem; }
+.about p { margin-top: 1rem; }
+.romaji { opacity: 0.6; font-style: italic; }
+
+.discography { width: 100%; border-collapse: collapse; }
+.discography th, .discography td {
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: left;
+}
+.discography th { opacity: 0.6; font-weight: 400; }
+
+/* ===== Дуу бүр: дэлгэцийн 1/2 өндөр ===== */
+/* Дуу бүр зөвхөн --bg, --fg, --accent, --tagline-font хувьсагчийг
+   өөрчилснөөр өөрийн ертөнцийг гаргана. */
+.song {
+  --bg: #111;
+  --fg: #fff;
+  --accent: #888;
+  --tagline-font: "Noto Serif JP", serif;
+
+  min-height: 50vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  padding: 3rem 8vw;
+  background: var(--bg);
+  color: var(--fg);
+}
+.song--reverse .song__cover { order: 2; }
+
+.song__cover {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  justify-self: center;
+  box-shadow: 0 0 40px var(--accent);
+  background: rgba(255, 255, 255, 0.05); /* зураг ачаалагдахаас өмнө */
+}
+.song__meta { font-size: 0.85rem; opacity: 0.7; letter-spacing: 0.1em; }
+.song__title {
+  font-family: "Noto Serif JP", serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  color: var(--accent);
+}
+.song__tagline {
+  margin-top: 1rem;
+  font-family: var(--tagline-font);
+  font-size: 1.3rem;
+}
+
+/* --- 秒針を噛む: шөнө дундын цэнхэр, цагийн зүү --- */
+.song--byoushin {
+  --bg: linear-gradient(160deg, #0a0f2c 0%, #1b2a5e 100%);
+  --fg: #e6ecff;
+  --accent: #7fb2ff;
+}
+
+/* --- 正しくなれない --- */
+.song--tadashiku {
+  /* TODO(human) */
+}
+
+/* --- 残機: неон улаан, тоглоомын «амь» --- */
+.song--zanki {
+  --bg: radial-gradient(circle at 30% 40%, #3a0010 0%, #0d0003 70%);
+  --fg: #ffe5ea;
+  --accent: #ff2e55;
+  --tagline-font: "Noto Sans", sans-serif;
+}
+
+/* ===== Хөл хэсэг ===== */
+.site-footer {
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+/* ===== Гар утас ===== */
+@media (max-width: 720px) {
+  .site-header { flex-direction: column; gap: 0.5rem; }
+  .site-header ul { gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
+  .song { grid-template-columns: 1fr; gap: 1.5rem; text-align: center; }
+  .song--reverse .song__cover { order: 0; }
+}
