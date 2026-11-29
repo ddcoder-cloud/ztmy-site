@@ -1,52 +1,213 @@
 /* ===== Нийтлэг ===== */
+:root {
+  --night: #070a1f;
+  --ink: #eef0ff;
+  --pink: #ff8fb8;
+  --latin: "Outfit", "Zen Kaku Gothic New", "Noto Sans", sans-serif;
+  --body: "Zen Kaku Gothic New", "Noto Sans", sans-serif;
+}
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: "Noto Sans", "Noto Serif JP", sans-serif;
-  background: #0b0b14;
-  color: #e8e6f0;
-  line-height: 1.7;
+  font-family: var(--body);
+  background: var(--night);
+  color: var(--ink);
+  line-height: 1.8;
 }
 
-a { color: inherit; }
+a { color: inherit; text-decoration: none; }
 
-/* ===== Толгой хэсэг ===== */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.8rem 2rem;
-  background: rgba(11, 11, 20, 0.85);
-  backdrop-filter: blur(6px);
+/* ===== Тогтмол лого ба босоо цэс ===== */
+.corner-logo {
+  position: fixed;
+  top: 1.6rem;
+  left: 2rem;
+  z-index: 20;
+  font-family: var(--latin);
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1;
+  mix-blend-mode: difference;
 }
-.logo { font-weight: 700; letter-spacing: 0.3em; text-decoration: none; }
-.site-header ul { display: flex; gap: 1.5rem; list-style: none; }
-.site-header nav a { text-decoration: none; font-size: 0.9rem; opacity: 0.8; }
-.site-header nav a:hover { opacity: 1; text-decoration: underline; }
+.corner-logo span {
+  display: block;
+  font-size: 0.55rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  margin-top: 0.3rem;
+}
 
-/* ===== Хэн бэ? ===== */
+.side-nav {
+  position: fixed;
+  top: 1.6rem;
+  right: 2rem;
+  z-index: 20;
+  mix-blend-mode: difference;
+}
+.side-nav ul { list-style: none; text-align: right; }
+.side-nav a {
+  font-family: var(--latin);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  line-height: 1.9;
+  transition: color 0.2s;
+}
+.side-nav a:hover { color: var(--pink); }
+
+/* ===== Нүүр (дэлгэц дүүрэн) ===== */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 520px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  overflow: hidden;
+  /* Шөнийн тэнгэр: жижиг одод + доод талын гэрэл */
+  background:
+    radial-gradient(1px 1px at 12% 20%, #fff8 50%, transparent),
+    radial-gradient(1px 1px at 78% 14%, #fff9 50%, transparent),
+    radial-gradient(1.5px 1.5px at 30% 70%, #fff7 50%, transparent),
+    radial-gradient(1px 1px at 88% 60%, #fff8 50%, transparent),
+    radial-gradient(1px 1px at 55% 35%, #fff6 50%, transparent),
+    radial-gradient(1.5px 1.5px at 8% 85%, #fff7 50%, transparent),
+    radial-gradient(ellipse at 50% 120%, #2a2f7a 0%, transparent 60%),
+    var(--night);
+}
+
+/* Арын том цагны дугуй ба эргэдэг секундын зүү (秒針) */
+.hero__clock {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(70vh, 80vw);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border: 1px solid rgba(238, 240, 255, 0.15);
+  border-radius: 50%;
+}
+.hero__hand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 2px;
+  height: 46%;
+  background: linear-gradient(to top, transparent, var(--pink));
+  transform-origin: bottom center;
+  animation: tick 60s steps(60) infinite;
+}
+@keyframes tick { to { transform: rotate(360deg); } }
+
+.hero__title {
+  position: relative;
+  font-family: var(--latin);
+  font-weight: 800;
+  font-size: clamp(5rem, 20vw, 16rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.hero__sub {
+  position: relative;
+  margin-top: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  font-size: clamp(0.8rem, 1.6vw, 1rem);
+}
+
+/* Эргэдэг «SCROLL DOWN» тэмдэг */
+.scroll-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 2rem;
+  translate: -50% 0;
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+}
+.scroll-badge svg {
+  position: absolute;
+  inset: 0;
+  animation: spin 12s linear infinite;
+}
+.scroll-badge text {
+  fill: var(--ink);
+  font-family: var(--latin);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+.scroll-badge__arrow { font-size: 1.2rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== Хэсгийн гарчиг ===== */
+.section-title {
+  font-family: var(--latin);
+  font-weight: 800;
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.section-title span {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--body);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--pink);
+}
+.section-title--songs { padding: 6rem 8vw 3rem; }
+
+/* ===== ZTMY хэн бэ? ===== */
 .about {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 5rem 2rem;
+  display: grid;
+  grid-template-columns: minmax(200px, 1fr) 2fr;
+  gap: 4rem;
+  padding: 8rem 8vw;
+  background: #0d1236;
 }
-.about h1 { font-family: "Noto Serif JP", serif; font-size: 2.4rem; }
-.about h2 { margin: 2.5rem 0 1rem; font-size: 1.3rem; }
-.about p { margin-top: 1rem; }
+.about__body p + p { margin-top: 1.2rem; }
+.about h3 {
+  margin: 3rem 0 1rem;
+  font-family: var(--latin);
+  letter-spacing: 0.1em;
+}
 .romaji { opacity: 0.6; font-style: italic; }
 
 .discography { width: 100%; border-collapse: collapse; }
 .discography th, .discography td {
-  padding: 0.5rem 0.8rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.8rem 0.6rem;
+  border-bottom: 1px solid rgba(238, 240, 255, 0.15);
   text-align: left;
 }
-.discography th { opacity: 0.6; font-weight: 400; }
+.discography th {
+  font-family: var(--latin);
+  font-weight: 400;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+/* ===== Гүйдэг тууз ===== */
+.marquee {
+  overflow: hidden;
+  padding: 0.6rem 0;
+  border-block: 1px solid var(--pink);
+  color: var(--pink);
+  font-family: var(--latin);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.marquee__track {
+  display: inline-flex;
+  gap: 2.5rem;
+  animation: marquee 30s linear infinite;
+}
+@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ===== Дуу бүр: дэлгэцийн 1/2 өндөр ===== */
 /* Дуу бүр зөвхөн --bg, --fg, --accent, --tagline-font хувьсагчийг
@@ -55,39 +216,92 @@ a { color: inherit; }
   --bg: #111;
   --fg: #fff;
   --accent: #888;
-  --tagline-font: "Noto Serif JP", serif;
+  --tagline-font: var(--body);
 
+  position: relative;
+  overflow: hidden;
   min-height: 50vh;
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
-  gap: 3rem;
-  padding: 3rem 8vw;
+  gap: 4rem;
+  padding: 4rem 8vw;
   background: var(--bg);
   color: var(--fg);
 }
 .song--reverse .song__cover { order: 2; }
 
+/* Арын том дугаар (01, 02, 03) */
+.song__num {
+  position: absolute;
+  right: 4vw;
+  bottom: -0.15em;
+  font-family: var(--latin);
+  font-weight: 800;
+  font-size: clamp(8rem, 26vw, 22rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent);
+  opacity: 0.35;
+  pointer-events: none;
+}
+.song--reverse .song__num { right: auto; left: 4vw; }
+
 .song__cover {
+  position: relative;
   width: 100%;
-  max-width: 360px;
+  max-width: 340px;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   justify-self: center;
-  box-shadow: 0 0 40px var(--accent);
-  background: rgba(255, 255, 255, 0.05); /* зураг ачаалагдахаас өмнө */
+  border-radius: 4px;
+  box-shadow: 0 20px 60px -10px var(--accent);
+  background: rgba(255, 255, 255, 0.06); /* зураг ачаалагдахаас өмнө */
 }
-.song__meta { font-size: 0.85rem; opacity: 0.7; letter-spacing: 0.1em; }
+.song__text { position: relative; }
+.song__meta {
+  font-family: var(--latin);
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  opacity: 0.7;
+}
 .song__title {
-  font-family: "Noto Serif JP", serif;
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.2;
   color: var(--accent);
 }
 .song__tagline {
   margin-top: 1rem;
   font-family: var(--tagline-font);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
 }
+
+/* Дугуй сумтай «pill» товч */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding: 0.35rem 0.35rem 0.35rem 1.6rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--latin);
+  font-weight: 600;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  transition: background 0.25s, color 0.25s;
+}
+.pill span {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--fg);
+  color: #000;
+}
+.pill:hover { background: var(--fg); color: #000; }
 
 /* --- 秒針を噛む: шөнө дундын цэнхэр, цагийн зүү --- */
 .song--byoushin {
@@ -106,21 +320,42 @@ a { color: inherit; }
   --bg: radial-gradient(circle at 30% 40%, #3a0010 0%, #0d0003 70%);
   --fg: #ffe5ea;
   --accent: #ff2e55;
-  --tagline-font: "Noto Sans", sans-serif;
+  --tagline-font: var(--latin);
 }
+
+/* ===== Гарч ирэх эффект ===== */
+.reveal {
+  opacity: 0;
+  translate: 0 40px;
+  transition: opacity 0.9s ease, translate 0.9s ease;
+}
+.reveal.is-visible { opacity: 1; translate: 0 0; }
 
 /* ===== Хөл хэсэг ===== */
 .site-footer {
-  padding: 2rem;
+  padding: 5rem 2rem 3rem;
   text-align: center;
   font-size: 0.8rem;
-  opacity: 0.6;
+  color: rgba(238, 240, 255, 0.6);
+}
+.site-footer__logo {
+  font-family: var(--latin);
+  font-weight: 800;
+  font-size: 3rem;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+/* ===== Хөдөлгөөн багасгах тохиргоо ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; translate: 0 0; }
 }
 
 /* ===== Гар утас ===== */
 @media (max-width: 720px) {
-  .site-header { flex-direction: column; gap: 0.5rem; }
-  .site-header ul { gap: 0.8rem; flex-wrap: wrap; justify-content: center; }
-  .song { grid-template-columns: 1fr; gap: 1.5rem; text-align: center; }
+  .side-nav { display: none; }
+  .about { grid-template-columns: 1fr; gap: 2rem; padding: 5rem 6vw; }
+  .song { grid-template-columns: 1fr; gap: 2rem; text-align: center; padding: 4rem 6vw; }
   .song--reverse .song__cover { order: 0; }
 }

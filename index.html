@@ -6,87 +6,127 @@
   <title>ZTMY — ずっと真夜中でいいのに。</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@400;700&family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
 
-  <header class="site-header">
-    <a class="logo" href="#top">ZTMY</a>
-    <nav>
-      <ul>
-        <li><a href="#about">Хэн бэ?</a></li>
-        <li><a href="#byoushin">秒針を噛む</a></li>
-        <li><a href="#tadashiku">正しくなれない</a></li>
-        <li><a href="#zanki">残機</a></li>
-      </ul>
-    </nav>
-  </header>
+  <!-- Зүүн дээд буланд тогтмол лого -->
+  <a class="corner-logo" href="#top">ztmy<span>FAN PAGE</span></a>
 
-  <main id="top">
+  <!-- Баруун талын босоо цэс -->
+  <nav class="side-nav" aria-label="Үндсэн цэс">
+    <ul>
+      <li><a href="#top">TOP</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#songs">SONGS</a></li>
+      <li><a href="#byoushin">01</a></li>
+      <li><a href="#tadashiku">02</a></li>
+      <li><a href="#zanki">03</a></li>
+    </ul>
+  </nav>
 
-    <!-- ZTMY хэн бэ? -->
-    <section id="about" class="about">
-      <h1>ずっと真夜中でいいのに。</h1>
-      <p class="romaji">Zutto Mayonaka de Ii no ni. — «Үргэлж шөнө дунд байсан ч болох юм»</p>
-      <p>
-        ZTMY бол 2018 онд дуучин, ая зохиогч <strong>ACAね</strong>-ийн эхлүүлсэн Японы хөгжмийн төсөл юм.
-        Тогтмол гишүүдгүй бөгөөд дуу бүрт өөр хөгжимчид, аниматорууд хамтран ажилладаг.
-        ACAね нүүрээ олон нийтэд харуулдаггүй, клип бүр нь өвөрмөц анимэйшнээр дамжуулан
-        дууныхаа ертөнцийг илэрхийлдэг.
-      </p>
+  <main>
 
-      <h2>Гол цомгууд</h2>
-      <table class="discography">
-        <thead>
-          <tr><th>Он</th><th>Цомог</th><th>Төрөл</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>2018</td><td>正しい偽りからの起床</td><td>Мини цомог</td></tr>
-          <tr><td>2019</td><td>潜潜話</td><td>1-р бүрэн цомог</td></tr>
-          <tr><td>2021</td><td>ぐされ</td><td>2-р бүрэн цомог</td></tr>
-          <tr><td>2023</td><td>沈香学</td><td>3-р бүрэн цомог</td></tr>
-        </tbody>
-      </table>
+    <!-- ===== Нүүр (дэлгэц дүүрэн) ===== -->
+    <section id="top" class="hero">
+      <div class="hero__clock" aria-hidden="true"><span class="hero__hand"></span></div>
+      <h1 class="hero__title">ztmy</h1>
+      <p class="hero__sub">ずっと真夜中でいいのに。</p>
+
+      <a class="scroll-badge" href="#about" aria-label="Доош гүйлгэх">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs><path id="circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+          <text><textPath href="#circle">SCROLL DOWN · SCROLL DOWN ·</textPath></text>
+        </svg>
+        <span class="scroll-badge__arrow">↓</span>
+      </a>
     </section>
 
-    <!-- Дуу 1 -->
+    <!-- ===== ZTMY хэн бэ? ===== -->
+    <section id="about" class="about reveal">
+      <h2 class="section-title">ABOUT<span>ZTMYとは</span></h2>
+
+      <div class="about__body">
+        <p class="romaji">Zutto Mayonaka de Ii no ni. — «Үргэлж шөнө дунд байсан ч болох юм»</p>
+        <p>
+          ZTMY бол 2018 онд дуучин, ая зохиогч <strong>ACAね</strong>-ийн эхлүүлсэн Японы хөгжмийн төсөл юм.
+          Тогтмол гишүүдгүй бөгөөд дуу бүрт өөр хөгжимчид, аниматорууд хамтран ажилладаг.
+          ACAね нүүрээ олон нийтэд харуулдаггүй, клип бүр нь өвөрмөц анимэйшнээр дамжуулан
+          дууныхаа ертөнцийг илэрхийлдэг.
+        </p>
+
+        <h3>Гол цомгууд</h3>
+        <table class="discography">
+          <thead>
+            <tr><th>Он</th><th>Цомог</th><th>Төрөл</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2018</td><td>正しい偽りからの起床</td><td>Мини цомог</td></tr>
+            <tr><td>2019</td><td>潜潜話</td><td>1-р бүрэн цомог</td></tr>
+            <tr><td>2021</td><td>ぐされ</td><td>2-р бүрэн цомог</td></tr>
+            <tr><td>2023</td><td>沈香学</td><td>3-р бүрэн цомог</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ===== Гүйдэг текстийн тууз ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>ZUTTO MAYONAKA DE II NO NI。</span><span>ZUTTO MAYONAKA DE II NO NI。</span><span>ZUTTO MAYONAKA DE II NO NI。</span><span>ZUTTO MAYONAKA DE II NO NI。</span><span>ZUTTO MAYONAKA DE II NO NI。</span>
+        <span>ZUTTO MAYONAKA DE II NO NI。</span><span>ZUTTO MAYONAKA DE II NO NI。</span><span>ZUTTO MAYONAKA DE II NO NI。</span><span>ZUTTO MAYONAKA DE II NO NI。</span><span>ZUTTO MAYONAKA DE II NO NI。</span>
+      </div>
+    </div>
+
+    <h2 id="songs" class="section-title section-title--songs reveal">SONGS<span>3つの世界観</span></h2>
+
+    <!-- ===== Дуу 1 ===== -->
     <section id="byoushin" class="song song--byoushin">
-      <img class="song__cover" src="images/cover-tadashii-itsuwari.jpg"
+      <span class="song__num" aria-hidden="true">01</span>
+      <img class="song__cover reveal" src="images/cover-tadashii-itsuwari.jpg"
            alt="«正しい偽りからの起床» цомгийн нүүр зураг">
-      <div class="song__text">
+      <div class="song__text reveal">
         <p class="song__meta">2018 · 正しい偽りからの起床</p>
-        <h2 class="song__title">秒針を噛む</h2>
+        <h3 class="song__title">秒針を噛む</h3>
         <p class="song__tagline">[ ここに決め台詞 ]</p>
+        <a class="pill" href="#tadashiku">NEXT <span>→</span></a>
       </div>
     </section>
 
-    <!-- Дуу 2 -->
+    <!-- ===== Дуу 2 ===== -->
     <section id="tadashiku" class="song song--tadashiku song--reverse">
-      <img class="song__cover" src="images/cover-gusare.jpg"
+      <span class="song__num" aria-hidden="true">02</span>
+      <img class="song__cover reveal" src="images/cover-gusare.jpg"
            alt="«ぐされ» цомгийн нүүр зураг">
-      <div class="song__text">
+      <div class="song__text reveal">
         <p class="song__meta">2021 · ぐされ</p>
-        <h2 class="song__title">正しくなれない</h2>
+        <h3 class="song__title">正しくなれない</h3>
         <p class="song__tagline">[ ここに決め台詞 ]</p>
+        <a class="pill" href="#zanki">NEXT <span>→</span></a>
       </div>
     </section>
 
-    <!-- Дуу 3 -->
+    <!-- ===== Дуу 3 ===== -->
     <section id="zanki" class="song song--zanki">
-      <img class="song__cover" src="images/cover-jinkougaku.jpg"
+      <span class="song__num" aria-hidden="true">03</span>
+      <img class="song__cover reveal" src="images/cover-jinkougaku.jpg"
            alt="«沈香学» цомгийн нүүр зураг">
-      <div class="song__text">
+      <div class="song__text reveal">
         <p class="song__meta">2022 · 沈香学</p>
-        <h2 class="song__title">残機</h2>
+        <h3 class="song__title">残機</h3>
         <p class="song__tagline">[ ここに決め台詞 ]</p>
+        <a class="pill" href="#top">TOP <span>↑</span></a>
       </div>
     </section>
 
   </main>
 
   <footer class="site-footer">
-    <p>Цомгийн нүүр зургийн зохиогчийн эрх нь ずっと真夜中でいいのに。 болон бичлэгийн компанид хамаарна. Энэ сайтыг ITCS100 хичээлийн даалгаварт зориулан хийв.</p>
+    <p class="site-footer__logo">ztmy</p>
+    <p>Цомгийн нүүр зургийн зохиогчийн эрх нь ずっと真夜中でいいのに。 болон бичлэгийн компанид хамаарна.<br>
+       Энэ сайтыг ITCS100 хичээлийн даалгаварт зориулан хийв.</p>
   </footer>
 
 </body>
