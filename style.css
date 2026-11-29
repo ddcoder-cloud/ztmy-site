@@ -6,8 +6,11 @@
   --violet: #8868b8;  /* дүрсний гол нил ягаан */
   --ink: #f4eefc;
   --pink: #f8b8f8;    /* дүрсний цайвар ягаан (онцлох өнгө) */
-  --latin: "Outfit", "Zen Kaku Gothic New", "Noto Sans", sans-serif;
-  --body: "Zen Kaku Gothic New", "Noto Sans", sans-serif;
+  /* Кирилл (Ө, Ү) үсгийг бүрэн дэмждэг Noto Sans-ийг эхэнд тавьж,
+     япон үсгийг Zen Kaku Gothic New-ээр харуулна. */
+  --latin: "Outfit", "Noto Sans", "Zen Kaku Gothic New", sans-serif;
+  --body: "Noto Sans", "Zen Kaku Gothic New", sans-serif;
+  --jp: "Zen Kaku Gothic New", "Noto Sans", sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,6 +25,34 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
+
+/* Япон хэл дээрх нэрс (дууны нэр, цомгийн нэр г.м.) */
+[lang="ja"] { font-family: var(--jp); }
+
+/* Япон нэрийн латин галиг (romaji) */
+.romaji-sm {
+  display: block;
+  font-family: var(--latin);
+  font-size: 0.75rem;
+  opacity: 0.55;
+  letter-spacing: 0.03em;
+}
+.romaji-inline { font-family: var(--latin); opacity: 0.7; }
+.hero__romaji {
+  position: relative;
+  margin-top: 0.3rem;
+  font-family: var(--latin);
+  font-size: clamp(0.7rem, 1.2vw, 0.85rem);
+  letter-spacing: 0.25em;
+  opacity: 0.6;
+}
+.song__romaji {
+  font-family: var(--latin);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
 
 /* ===== Тогтмол лого ба босоо цэс ===== */
 .corner-logo {
@@ -82,7 +113,7 @@ a { color: inherit; text-decoration: none; }
     var(--night);
 }
 
-/* Арын том цагны дугуй ба эргэдэг секундын зүү (秒針) */
+/* Арын том цагны дугуй ба эргэдэг секундын зүү (second hand) */
 .hero__clock {
   position: absolute;
   left: 50%;
