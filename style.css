@@ -353,9 +353,25 @@ a { color: inherit; text-decoration: none; }
   --accent: #7fb2ff;
 }
 
-/* --- 正しくなれない --- */
+/* --- 正しくなれない: зурагнаас цацрах тод цэнхэр туяа, нил ягаанаар хүрээлэгдсэн --- */
 .song--tadashiku {
-  /* TODO(human) */
+  --aura: #5cd6ff;     /* тод цэнхэр туяа */
+  --frame: #8868b8;    /* хүрээлэх нил ягаан */
+  --fg: #f2ecff;
+  --accent: var(--aura);
+  --bg:
+    /* зургийн байрлал (баруун тал) дээр төвлөрсөн цэнхэр туяа */
+    radial-gradient(circle at 72% 50%, rgba(92, 214, 255, 0.35) 0%, rgba(92, 214, 255, 0.08) 22%, transparent 40%),
+    /* гадна талыг нил ягаанаар хүрээлэх */
+    radial-gradient(ellipse at 72% 50%, #3a1d66 0%, #2a1248 55%, #1a0b2e 100%);
+}
+.song--tadashiku .song__cover {
+  outline: 2px solid var(--frame);
+  outline-offset: 10px;
+  box-shadow:
+    0 0 30px 6px var(--aura),
+    0 0 90px 30px rgba(92, 214, 255, 0.45),
+    0 0 160px 70px rgba(136, 104, 184, 0.55);
 }
 
 /* --- 残機: неон улаан, тоглоомын «амь» --- */
@@ -401,4 +417,10 @@ a { color: inherit; text-decoration: none; }
   .about { grid-template-columns: 1fr; gap: 2rem; padding: 5rem 6vw; }
   .song { grid-template-columns: 1fr; gap: 2rem; text-align: center; padding: 4rem 6vw; }
   .song--reverse .song__cover { order: 0; }
+  /* Гар утсанд зураг дээд талд байх тул туяаг дээш шилжүүлнэ */
+  .song--tadashiku {
+    --bg:
+      radial-gradient(circle at 50% 28%, rgba(92, 214, 255, 0.35) 0%, rgba(92, 214, 255, 0.08) 25%, transparent 45%),
+      radial-gradient(ellipse at 50% 28%, #3a1d66 0%, #2a1248 55%, #1a0b2e 100%);
+  }
 }
