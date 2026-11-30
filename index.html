@@ -12,6 +12,29 @@
 </head>
 <body>
 
+    <!-- Платформын дүрс тэмдгүүд (нэг удаа тодорхойлж, <use>-ээр дахин ашиглана) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="ico-youtube" viewBox="0 0 24 24">
+      <path fill="currentColor" fill-rule="evenodd" d="M6 5h12a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4zm4 4v6l5-3z"/>
+    </symbol>
+    <symbol id="ico-spotify" viewBox="0 0 24 24">
+      <mask id="spotify-cut">
+        <circle cx="12" cy="12" r="10" fill="#fff"/>
+        <g fill="none" stroke="#000" stroke-linecap="round">
+          <path d="M6.5 9.2c3.8-1.2 8-.9 11.2 1" stroke-width="1.8"/>
+          <path d="M7.2 12.5c3.1-.9 6.4-.6 9 .9" stroke-width="1.6"/>
+          <path d="M7.8 15.6c2.4-.6 4.9-.4 6.9.7" stroke-width="1.4"/>
+        </g>
+      </mask>
+      <circle cx="12" cy="12" r="10" fill="currentColor" mask="url(#spotify-cut)"/>
+    </symbol>
+    <symbol id="ico-applemusic" viewBox="0 0 24 24">
+      <path d="M9 17V6.5l10-2V15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="7" cy="17" r="2.4" fill="currentColor"/>
+      <circle cx="17" cy="15" r="2.4" fill="currentColor"/>
+    </symbol>
+  </svg>
+
   <!-- Зүүн дээд буланд тогтмол лого -->
   <a class="corner-logo" href="#top">ztmy<span>FAN PAGE</span></a>
 
@@ -93,8 +116,11 @@
         <h3 class="song__title" lang="ja">秒針を噛む</h3>
         <p class="song__romaji">Byoushinwo Kamu</p>
         <p class="song__en">lit. “Biting the Second Hand”</p>
-        <p class="song__tagline">[ catchphrase here ]</p>
-        <a class="pill" href="#tadashiku">NEXT <span>→</span></a>
+        <ul class="song__links" aria-label="Дууг сонсох">
+          <li><a href="https://www.youtube.com/watch?v=GJI4Gv7NbmE" target="_blank" rel="noopener" aria-label="YouTube дээр MV үзэх" title="YouTube"><svg><use href="#ico-youtube"/></svg></a></li>
+          <li><a href="https://open.spotify.com/track/2DwHI6gIvTHXNGmqDWGriw" target="_blank" rel="noopener" aria-label="Spotify дээр сонсох" title="Spotify"><svg><use href="#ico-spotify"/></svg></a></li>
+          <li><a href="https://music.apple.com/jp/album/1440133774?i=1440134010" target="_blank" rel="noopener" aria-label="Apple Music дээр сонсох" title="Apple Music"><svg><use href="#ico-applemusic"/></svg></a></li>
+        </ul>
       </div>
     </section>
 
@@ -104,12 +130,15 @@
       <img class="song__cover reveal" src="images/cover-gusare.png"
            alt="«ぐされ» (Gusare) цомгийн нүүр зураг">
       <div class="song__text reveal">
-        <p class="song__meta">2021 · <span lang="ja">ぐされ</span> <span class="romaji-inline">(Gusare)</span></p>
+        <p class="song__meta">2020 · <span lang="ja">ぐされ</span> <span class="romaji-inline">(Gusare)</span></p>
         <h3 class="song__title" lang="ja">正しくなれない</h3>
         <p class="song__romaji">Tadashiku Narenai</p>
         <p class="song__en">“Can’t Be Right”</p>
-        <p class="song__tagline">[ catchphrase here ]</p>
-        <a class="pill" href="#zanki">NEXT <span>→</span></a>
+        <ul class="song__links" aria-label="Дууг сонсох">
+          <li><a href="https://www.youtube.com/watch?v=258qUAI7rck" target="_blank" rel="noopener" aria-label="YouTube дээр MV үзэх" title="YouTube"><svg><use href="#ico-youtube"/></svg></a></li>
+          <li><a href="https://open.spotify.com/track/2Kpsws23Oqf0wFwPrzJnWA" target="_blank" rel="noopener" aria-label="Spotify дээр сонсох" title="Spotify"><svg><use href="#ico-spotify"/></svg></a></li>
+          <li><a href="https://music.apple.com/jp/album/1548835870?i=1548835887" target="_blank" rel="noopener" aria-label="Apple Music дээр сонсох" title="Apple Music"><svg><use href="#ico-applemusic"/></svg></a></li>
+        </ul>
       </div>
     </section>
 
@@ -123,8 +152,11 @@
         <h3 class="song__title" lang="ja">残機</h3>
         <p class="song__romaji">Zanki</p>
         <p class="song__en">“Time Left”</p>
-        <p class="song__tagline">[ catchphrase here ]</p>
-        <a class="pill" href="#top">TOP <span>↑</span></a>
+        <ul class="song__links" aria-label="Дууг сонсох">
+          <li><a href="https://www.youtube.com/watch?v=6OC92oxs4gA" target="_blank" rel="noopener" aria-label="YouTube дээр MV үзэх" title="YouTube"><svg><use href="#ico-youtube"/></svg></a></li>
+          <li><a href="https://open.spotify.com/track/1XeOqgzh2fZhmgxnmyiIJ8" target="_blank" rel="noopener" aria-label="Spotify дээр сонсох" title="Spotify"><svg><use href="#ico-spotify"/></svg></a></li>
+          <li><a href="https://music.apple.com/jp/album/1688968525?i=1688968529" target="_blank" rel="noopener" aria-label="Apple Music дээр сонсох" title="Apple Music"><svg><use href="#ico-applemusic"/></svg></a></li>
+        </ul>
       </div>
     </section>
 

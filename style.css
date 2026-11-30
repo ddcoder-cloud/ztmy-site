@@ -253,13 +253,12 @@ a { color: inherit; text-decoration: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ===== Дуу бүр: дэлгэцийн 1/2 өндөр ===== */
-/* Дуу бүр зөвхөн --bg, --fg, --accent, --tagline-font хувьсагчийг
+/* Дуу бүр зөвхөн --bg, --fg, --accent хувьсагчийг
    өөрчилснөөр өөрийн ертөнцийг гаргана. */
 .song {
   --bg: #111;
   --fg: #fff;
   --accent: #888;
-  --tagline-font: var(--body);
 
   position: relative;
   overflow: hidden;
@@ -314,37 +313,31 @@ a { color: inherit; text-decoration: none; }
   line-height: 1.2;
   color: var(--accent);
 }
-.song__tagline {
-  margin-top: 1rem;
-  font-family: var(--tagline-font);
-  font-size: 1.25rem;
-}
 
-/* Дугуй сумтай «pill» товч */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 1.5rem;
-  margin-top: 2rem;
-  padding: 0.35rem 0.35rem 0.35rem 1.6rem;
-  border: 1px solid currentColor;
-  border-radius: 999px;
-  font-family: var(--latin);
-  font-weight: 600;
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  transition: background 0.25s, color 0.25s;
+/* Платформын холбоосын дугуй товчнууд */
+.song__links {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+  list-style: none;
 }
-.pill span {
+.song__links a {
   display: grid;
   place-items: center;
-  width: 2.2rem;
-  height: 2.2rem;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid currentColor;
   border-radius: 50%;
-  background: var(--fg);
-  color: #000;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
 }
-.pill:hover { background: var(--fg); color: #000; }
+.song__links svg { width: 1.4rem; height: 1.4rem; }
+.song__links a:hover,
+.song__links a:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #120822;
+  transform: translateY(-2px);
+}
 
 /* --- 秒針を噛む: шөнө дундын цэнхэр, цагийн зүү --- */
 .song--byoushin {
@@ -379,7 +372,6 @@ a { color: inherit; text-decoration: none; }
   --bg: radial-gradient(circle at 30% 40%, #3a0010 0%, #0d0003 70%);
   --fg: #ffe5ea;
   --accent: #ff2e55;
-  --tagline-font: var(--latin);
 }
 
 /* ===== Гарч ирэх эффект ===== */
@@ -417,6 +409,7 @@ a { color: inherit; text-decoration: none; }
   .about { grid-template-columns: 1fr; gap: 2rem; padding: 5rem 6vw; }
   .song { grid-template-columns: 1fr; gap: 2rem; text-align: center; padding: 4rem 6vw; }
   .song--reverse .song__cover { order: 0; }
+  .song__links { justify-content: center; }
   /* Гар утсанд зураг дээд талд байх тул туяаг дээш шилжүүлнэ */
   .song--tadashiku {
     --bg:
